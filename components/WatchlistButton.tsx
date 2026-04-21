@@ -1,64 +1,51 @@
 "use client";
-import React, { useMemo, useState } from "react";
-import { addToWatchlist, removeFromWatchlist } from "@/lib/actions/watchlist.actions";
+
+import React, { useState } from "react";
 import { toast } from "sonner";
+
+import { useWatchlist } from "@/hooks/use-watchlist";
 
 interface WatchlistButtonProps {
     symbol: string;
     company: string;
-    isInWatchlist: boolean;
+    isInWatchlist?: boolean;
     showTrashIcon?: boolean;
     type?: "button" | "icon";
-    userId?: string; // Made optional for backward compat, but required for actions
     onWatchlistChange?: (symbol: string, added: boolean) => void;
 }
 
 const WatchlistButton = ({
     symbol,
     company,
-    isInWatchlist,
+    isInWatchlist = false,
     showTrashIcon = false,
     type = "button",
-    userId,
     onWatchlistChange,
 }: WatchlistButtonProps) => {
-    const [added, setAdded] = useState<boolean>(!!isInWatchlist);
     const [loading, setLoading] = useState(false);
+    const { addSymbol, hasSymbol, ready, removeSymbol } = useWatchlist();
 
-    const label = useMemo(() => {
-        if (type === "icon") return added ? "" : "";
-        return added ? "Remove from Watchlist" : "Add to Watchlist";
-    }, [added, type]);
+    const added = ready ? hasSymbol(symbol) : isInWatchlist;
+    const label = type === "icon" ? "" : added ? "Remove from Watchlist" : "Add to Watchlist";
 
     const handleClick = async (e: React.MouseEvent) => {
-        e.preventDefault(); // Prevent link navigation if inside a link
-
-        if (!userId && !onWatchlistChange) {
-            console.error("WatchlistButton: userId or onWatchlistChange is required");
-            toast.error("Please sign in to modify watchlist");
-            return;
-        }
+        e.preventDefault();
 
         const next = !added;
-        setAdded(next); // Optimistic update
         setLoading(true);
 
         try {
-            if (userId) {
-                if (next) {
-                    await addToWatchlist(userId, symbol, company);
-                    toast.success(`${symbol} added to watchlist`);
-                } else {
-                    await removeFromWatchlist(userId, symbol);
-                    toast.success(`${symbol} removed from watchlist`);
-                }
+            if (next) {
+                addSymbol(symbol);
+                toast.success(`${company || symbol} added to your watchlist`);
+            } else {
+                removeSymbol(symbol);
+                toast.success(`${company || symbol} removed from your watchlist`);
             }
 
-            // Call external handler if provided (e.g. for UI refresh)
             onWatchlistChange?.(symbol, next);
         } catch (error) {
             console.error("Watchlist action failed:", error);
-            setAdded(!next); // Revert on error
             toast.error("Failed to update watchlist");
         } finally {
             setLoading(false);
@@ -71,7 +58,7 @@ const WatchlistButton = ({
                 type="button"
                 title={added ? `Remove ${symbol} from watchlist` : `Add ${symbol} to watchlist`}
                 aria-label={added ? `Remove ${symbol} from watchlist` : `Add ${symbol} to watchlist`}
-                className={`flex items-center justify-center p-2 rounded-full transition-all ${added ? "text-yellow-400 hover:bg-yellow-400/10" : "text-gray-400 hover:text-white hover:bg-white/10"} ${loading ? "opacity-50 cursor-wait" : ""}`}
+                className={`flex items-center justify-center rounded-full p-2 transition-all ${added ? "text-yellow-400 hover:bg-yellow-400/10" : "text-gray-400 hover:bg-white/10 hover:text-white"} ${loading ? "cursor-wait opacity-50" : ""}`}
                 onClick={handleClick}
                 disabled={loading}
             >
@@ -81,7 +68,7 @@ const WatchlistButton = ({
                     fill={added ? "currentColor" : "none"}
                     stroke="currentColor"
                     strokeWidth="1.5"
-                    className="w-6 h-6"
+                    className="h-6 w-6"
                 >
                     <path
                         strokeLinecap="round"
@@ -96,7 +83,7 @@ const WatchlistButton = ({
     return (
         <button
             type="button"
-            className={`watchlist-btn ${added ? "watchlist-remove" : ""} ${loading ? "opacity-70 cursor-wait" : ""}`}
+            className={`watchlist-btn ${added ? "watchlist-remove" : ""} ${loading ? "cursor-wait opacity-70" : ""}`}
             onClick={handleClick}
             disabled={loading}
         >
@@ -107,7 +94,7 @@ const WatchlistButton = ({
                     viewBox="0 0 24 24"
                     strokeWidth={1.5}
                     stroke="currentColor"
-                    className="w-5 h-5 mr-2"
+                    className="mr-2 h-5 w-5"
                 >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 7h12M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-7 4v6m4-6v6m4-6v6" />
                 </svg>

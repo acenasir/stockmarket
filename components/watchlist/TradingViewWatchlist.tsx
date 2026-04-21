@@ -13,6 +13,15 @@ function TradingViewWatchlist({ symbols }: TradingViewWatchlistProps) {
     useEffect(() => {
         if (!container.current) return;
 
+        if (symbols.length === 0) {
+            container.current.innerHTML = `
+                <div class="flex h-[550px] items-center justify-center bg-black/40 text-sm text-gray-500">
+                    Add symbols to see your guest watchlist here.
+                </div>
+            `;
+            return;
+        }
+
         // Clear previous widget if any (though React key usually handles this, safety check)
         container.current.innerHTML = "";
 

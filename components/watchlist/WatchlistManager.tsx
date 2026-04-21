@@ -1,20 +1,17 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import WatchlistStockChip from './WatchlistStockChip';
-import TradingViewWatchlist from './TradingViewWatchlist';
+import Link from 'next/link';
+import React, { useMemo, useState } from 'react';
+import { ArrowDownAZ, ArrowUpDown, ArrowUpZA, X } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import { ArrowDownAZ, ArrowUpZA, ArrowUpDown } from 'lucide-react';
-import { WatchlistItem } from '@/database/models/watchlist.model';
+import { useWatchlist } from '@/hooks/use-watchlist';
 
-interface WatchlistManagerProps {
-    initialItems: WatchlistItem[]; // Using the DB model type directly or a simplified version
-    userId: string;
-}
+import TradingViewWatchlist from './TradingViewWatchlist';
 
-export default function WatchlistManager({ initialItems, userId }: WatchlistManagerProps) {
-    // Sort state: 'asc' (A-Z), 'desc' (Z-A), or null (added order/default)
+export default function WatchlistManager() {
     const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | null>(null);
+    const { ready, removeSymbol, symbols } = useWatchlist();
 
     const toggleSort = () => {
         if (sortOrder === null) setSortOrder('asc');
@@ -22,35 +19,35 @@ export default function WatchlistManager({ initialItems, userId }: WatchlistMana
         else setSortOrder(null);
     };
 
-    const sortedItems = useMemo(() => {
-        if (!sortOrder) return initialItems;
+    const sortedSymbols = useMemo(() => {
+        if (!sortOrder) {
+            return symbols;
+        }
 
-        return [...initialItems].sort((a, b) => {
+        return [...symbols].sort((a, b) => {
             if (sortOrder === 'asc') {
-                return a.symbol.localeCompare(b.symbol);
-            } else {
-                return b.symbol.localeCompare(a.symbol);
+                return a.localeCompare(b);
             }
-        });
-    }, [initialItems, sortOrder]);
 
-    const watchlistSymbols = sortedItems.map((item) => item.symbol);
+            return b.localeCompare(a);
+        });
+    }, [sortOrder, symbols]);
 
     return (
         <div className="space-y-6">
-            <div className="bg-gray-900/30 rounded-xl border border-gray-800 p-4 backdrop-blur-sm">
-                <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider flex items-center">
+            <div className="rounded-xl border border-gray-800 bg-gray-900/30 p-4 backdrop-blur-sm">
+                <div className="mb-3 flex items-center justify-between">
+                    <h3 className="flex items-center text-sm font-semibold uppercase tracking-wider text-gray-400">
                         <span className="mr-2">Manage Symbols</span>
-                        <span className="text-xs bg-gray-800 text-gray-500 px-2 py-0.5 rounded-full">
-                            {watchlistSymbols.length}
+                        <span className="rounded-full bg-gray-800 px-2 py-0.5 text-xs text-gray-500">
+                            {sortedSymbols.length}
                         </span>
                     </h3>
                     <Button
                         variant="ghost"
                         size="sm"
                         onClick={toggleSort}
-                        className="h-8 px-2 text-gray-400 hover:text-white hover:bg-white/10"
+                        className="h-8 px-2 text-gray-400 hover:bg-white/10 hover:text-white"
                         title={
                             sortOrder === 'asc'
                                 ? 'Sorted A-Z'
@@ -59,36 +56,52 @@ export default function WatchlistManager({ initialItems, userId }: WatchlistMana
                                     : 'Default Order'
                         }
                     >
-                        {sortOrder === 'asc' && <ArrowDownAZ className="w-4 h-4 mr-2" />}
-                        {sortOrder === 'desc' && <ArrowUpZA className="w-4 h-4 mr-2" />}
-                        {sortOrder === null && <ArrowUpDown className="w-4 h-4 mr-2" />}
+                        {sortOrder === 'asc' && <ArrowDownAZ className="mr-2 h-4 w-4" />}
+                        {sortOrder === 'desc' && <ArrowUpZA className="mr-2 h-4 w-4" />}
+                        {sortOrder === null && <ArrowUpDown className="mr-2 h-4 w-4" />}
                         <span className="text-xs">
-                            {sortOrder === 'asc'
-                                ? 'A-Z'
-                                : sortOrder === 'desc'
-                                    ? 'Z-A'
-                                    : 'Sort'}
+                            {sortOrder === 'asc' ? 'A-Z' : sortOrder === 'desc' ? 'Z-A' : 'Sort'}
                         </span>
                     </Button>
                 </div>
 
-                {watchlistSymbols.length > 0 ? (
+                {!ready ? (
+                    <p className="text-sm text-gray-500 italic">Loading your guest watchlist...</p>
+                ) : sortedSymbols.length > 0 ? (
                     <div className="flex flex-wrap gap-2">
-                        {sortedItems.map((item) => (
-                            <WatchlistStockChip
-                                key={item.symbol}
-                                symbol={item.symbol}
-                                userId={userId}
-                            />
+                        {sortedSymbols.map((symbol) => (
+                            <div
+                                key={symbol}
+                                className="group flex items-center gap-2 rounded-full border border-gray-700 bg-gray-800 px-3 py-1.5 transition-all hover:bg-gray-700/80"
+                            >
+                                <Link href={`/stocks/${symbol}`} className="text-sm font-semibold text-white">
+                                    {symbol}
+                                </Link>
+                                <div className="mx-1 h-4 w-px bg-gray-600" />
+                                <button
+                                    type="button"
+                                    onClick={() => removeSymbol(symbol)}
+                                    className="p-0.5 text-gray-400 transition-colors hover:text-red-400"
+                                    title={`Remove ${symbol}`}
+                                    aria-label={`Remove ${symbol}`}
+                                >
+                                    <X className="h-3.5 w-3.5" />
+                                </button>
+                            </div>
                         ))}
                     </div>
                 ) : (
-                    <p className="text-sm text-gray-500 italic">No stocks in watchlist.</p>
+                    <div className="space-y-3 rounded-2xl border border-dashed border-white/10 bg-black/20 p-5">
+                        <p className="text-sm font-medium text-white">Your watchlist is empty.</p>
+                        <p className="text-sm leading-7 text-gray-500">
+                            Add a symbol from any stock page and it will stay saved in this browser.
+                        </p>
+                    </div>
                 )}
             </div>
 
             <div className="min-h-[550px]">
-                <TradingViewWatchlist symbols={watchlistSymbols} />
+                <TradingViewWatchlist symbols={sortedSymbols} />
             </div>
         </div>
     );

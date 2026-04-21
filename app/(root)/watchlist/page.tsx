@@ -1,70 +1,52 @@
-import React, { Suspense } from 'react';
-import { auth } from '@/lib/better-auth/auth';
-import { headers } from 'next/headers';
-import { redirect } from 'next/navigation';
-import { getUserWatchlist } from '@/lib/actions/watchlist.actions';
-import { getUserAlerts } from '@/lib/actions/alert.actions';
-import { getNews } from '@/lib/actions/finnhub.actions';
-import WatchlistManager from '@/components/watchlist/WatchlistManager';
-import AlertsPanel from '@/components/watchlist/AlertsPanel';
-import NewsGrid from '@/components/watchlist/NewsGrid';
 import SearchCommand from '@/components/SearchCommand';
-import { Loader2 } from 'lucide-react';
+import TradingViewWidget from '@/components/TradingViewWidget';
+import WatchlistManager from '@/components/watchlist/WatchlistManager';
+import { searchStocks } from '@/lib/actions/finnhub.actions';
+import { TOP_STORIES_WIDGET_CONFIG } from '@/lib/constants';
 
 export default async function WatchlistPage() {
-    const session = await auth.api.getSession({
-        headers: await headers()
-    });
-
-    if (!session) {
-        redirect('/sign-in');
-    }
-
-    const userId = session.user.id;
-
-    // Parallel data fetching
-    const [watchlistItems, alerts, news] = await Promise.all([
-        getUserWatchlist(userId),
-        getUserAlerts(userId),
-        getNews() // Initial news fetch
-    ]);
-
-    const watchlistSymbols = watchlistItems.map((item: any) => item.symbol);
-
-    // Fallback news if watchlist has items
-    const relevantNews = watchlistSymbols.length > 0 ? await getNews(watchlistSymbols) : news;
+    const initialStocks = await searchStocks();
+    const scriptUrl = `https://s3.tradingview.com/external-embedding/embed-widget-`;
 
     return (
-        <div className="min-h-screen bg-black text-gray-100 p-6 md:p-8">
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+        <div className="min-h-screen bg-black p-6 text-gray-100 md:p-8">
+            <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500">
-                        Watchlist
+                    <h1 className="bg-gradient-to-r from-white to-gray-500 bg-clip-text text-3xl font-bold text-transparent">
+                        Guest Watchlist
                     </h1>
-                    <p className="text-gray-500 mt-1">Track your favorite stocks and manage alerts.</p>
+                    <p className="mt-1 text-gray-500">
+                        Track symbols in this browser without creating an account.
+                    </p>
                 </div>
                 <div className="flex items-center space-x-4">
-                    <SearchCommand renderAs="button" label="Add Stock" initialStocks={[]} />
+                    <SearchCommand renderAs="button" label="Add Stock" initialStocks={initialStocks} />
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {/* Main Content - Watchlist Table */}
-                <div className="lg:col-span-3 space-y-8">
-                    <div className="space-y-6">
-                        <WatchlistManager initialItems={watchlistItems} userId={userId} />
-                    </div>
-
-                    {/* News Section */}
-                    <Suspense fallback={<div className="flex justify-center p-12"><Loader2 className="animate-spin text-gray-500" /></div>}>
-                        <NewsGrid news={relevantNews || []} />
-                    </Suspense>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
+                <div className="space-y-8 lg:col-span-3">
+                    <WatchlistManager />
                 </div>
 
-                {/* Sidebar - Alerts */}
-                <div className="lg:col-span-1">
-                    <AlertsPanel alerts={alerts} />
+                <div className="space-y-6 lg:col-span-1">
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300">
+                            Stored locally
+                        </p>
+                        <h2 className="mt-3 text-xl font-semibold text-white">Your symbols stay on this device</h2>
+                        <p className="mt-3 text-sm leading-7 text-gray-400">
+                            This watchlist is saved in your browser storage. Use the same browser to keep your
+                            symbols available between visits.
+                        </p>
+                    </div>
+
+                    <TradingViewWidget
+                        title="Market Headlines"
+                        scriptUrl={`${scriptUrl}timeline.js`}
+                        config={TOP_STORIES_WIDGET_CONFIG}
+                        height={520}
+                    />
                 </div>
             </div>
         </div>

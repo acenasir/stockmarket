@@ -2,7 +2,7 @@ export const NAV_ITEMS = [
     { href: '/', label: 'Dashboard' },
     { href: '/search', label: 'Search' },
     { href: '/watchlist', label: 'Watchlist' },
-    { href: '/api-docs', label: 'API Docs' },
+    { href: '/about', label: 'About' },
 ];
 
 // Sign-up form select options
@@ -125,6 +125,18 @@ export const TOP_STORIES_WIDGET_CONFIG = {
     width: '100%',
     height: '600',
 };
+
+export const SYMBOL_TIMELINE_WIDGET_CONFIG = (symbol: string) => ({
+    feedMode: 'symbol',
+    symbol: symbol.toUpperCase(),
+    colorTheme: 'dark',
+    isTransparent: true,
+    displayMode: 'regular',
+    width: '100%',
+    height: 420,
+    locale: 'en',
+    showIntervalTabs: true,
+});
 
 export const MARKET_DATA_WIDGET_CONFIG = {
     title: 'Stocks',

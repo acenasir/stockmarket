@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import TradingViewWidget from "@/components/TradingViewWidget";
 import {
     HEATMAP_WIDGET_CONFIG,
@@ -45,18 +47,38 @@ const Home = () => {
                         height={600}
                     />
                 </div>
-
             </section>
-            <div className="w-full flex flex-col items-center justify-center mt-8 gap-4">
-                <h2 className="text-xl font-semibold text-gray-200">Upvote us on Peerlist 🚀</h2>
-                <a href="https://peerlist.io/ravixalgorithm/project/openstock" target="_blank" rel="noreferrer">
-                    <img
-                        src="https://peerlist.io/api/v1/projects/embed/PRJH8OED7MBL9MGB9HRMKAKLM66KNN?showUpvote=true&theme=light"
-                        alt="OpenStock"
-                        style={{ width: "auto", height: "72px" }}
-                    />
-                </a>
-            </div>
+            <section className="mt-8 grid gap-6 lg:grid-cols-3">
+                <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+                    <p className="text-sm uppercase tracking-[0.24em] text-emerald-300">Guest Mode</p>
+                    <h2 className="mt-3 text-2xl font-semibold text-white">No login required</h2>
+                    <p className="mt-3 text-sm leading-7 text-gray-400">
+                        Explore current market widgets, open individual stock pages, and keep your own watchlist in
+                        this browser without creating an account.
+                    </p>
+                </div>
+                <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+                    <p className="text-sm uppercase tracking-[0.24em] text-cyan-300">Live Widgets</p>
+                    <h2 className="mt-3 text-2xl font-semibold text-white">Current market coverage</h2>
+                    <p className="mt-3 text-sm leading-7 text-gray-400">
+                        Dashboard, quote, heatmap, and company views are powered by TradingView embeds for a live,
+                        deployment-ready market experience.
+                    </p>
+                </div>
+                <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-400/10 via-cyan-400/10 to-blue-500/10 p-6">
+                    <p className="text-sm uppercase tracking-[0.24em] text-blue-300">Your Workspace</p>
+                    <h2 className="mt-3 text-2xl font-semibold text-white">Build a personal watchlist</h2>
+                    <p className="mt-3 text-sm leading-7 text-gray-300">
+                        Add symbols from any stock page and keep them synced to the guest watchlist in your browser.
+                    </p>
+                    <Link
+                        href="/watchlist"
+                        className="mt-5 inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-gray-200"
+                    >
+                        Open Watchlist
+                    </Link>
+                </div>
+            </section>
         </div>
     )
 }

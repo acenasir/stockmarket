@@ -1,34 +1,18 @@
-import Header from "@/components/Header";
-import { auth } from "@/lib/better-auth/auth";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import Footer from "@/components/Footer";
-import DonatePopup from "@/components/DonatePopup";
-import SirayBanner from "@/components/SirayBanner";
+import Header from "@/components/Header";
 
-const Layout = async ({ children }: { children: React.ReactNode }) => {
-    const session = await auth.api.getSession({ headers: await headers() });
-
-    if (!session?.user) redirect('/sign-in');
-
-    const user = {
-        id: session.user.id,
-        name: session.user.name,
-        email: session.user.email,
-    }
-
+const Layout = ({ children }: { children: React.ReactNode }) => {
     return (
         <main className="min-h-screen text-gray-400">
-            <SirayBanner />
-            <Header user={user} />
+            <Header />
 
             <div className="container py-10">
                 {children}
             </div>
 
             <Footer />
-            <DonatePopup />
         </main>
-    )
-}
-export default Layout
+    );
+};
+
+export default Layout;

@@ -1,30 +1,39 @@
-import Link from "next/link";
-import Image from "next/image";
-import NavItems from "@/components/NavItems";
-import UserDropdown from "@/components/UserDropdown";
-import {searchStocks} from "@/lib/actions/finnhub.actions";
+import Link from 'next/link';
 
-const Header = async ({ user }: { user: User }) => {
+import BrandMark from '@/components/BrandMark';
+import NavItems from '@/components/NavItems';
+import SearchCommand from '@/components/SearchCommand';
+import { Button } from '@/components/ui/button';
+import { searchStocks } from '@/lib/actions/finnhub.actions';
+
+const Header = async () => {
     const initialStocks = await searchStocks();
 
     return (
-        <header className="sticky top-0 header">
-            <div className="container header-wrapper">
-                <Link href="/" className="flex items-center justify-center gap-2">
-                    <Image
-                        src="/assets/images/logo.png"
-                        alt="OpenStock"
-                        width={200}
-                        height={50}
-                    />
-                </Link>
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-black/75 backdrop-blur-xl">
+            <div className="container flex flex-wrap items-center justify-between gap-4 py-4">
+                <BrandMark />
+
                 <nav className="hidden sm:block">
-                    <NavItems initialStocks={initialStocks}/>
+                    <NavItems initialStocks={initialStocks} />
                 </nav>
 
-                <UserDropdown user={user} initialStocks={initialStocks} />
+                <div className="flex items-center gap-3">
+                    <div className="hidden md:block">
+                        <SearchCommand
+                            renderAs="button"
+                            label="Search Stocks"
+                            initialStocks={initialStocks}
+                        />
+                    </div>
+
+                    <Button asChild className="bg-white text-black hover:bg-gray-200">
+                        <Link href="/watchlist">Open Watchlist</Link>
+                    </Button>
+                </div>
             </div>
         </header>
-    )
-}
-export default Header
+    );
+};
+
+export default Header;
