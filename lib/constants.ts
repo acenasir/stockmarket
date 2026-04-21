@@ -87,6 +87,17 @@ export const MARKET_OVERVIEW_WIDGET_CONFIG = {
                 { s: 'NYSE:V', d: 'Visa' },
             ],
         },
+        {
+            title: 'Canada',
+            symbols: [
+                { s: 'TSX:RY', d: 'Royal Bank of Canada' },
+                { s: 'TSX:TD', d: 'Toronto-Dominion Bank' },
+                { s: 'TSX:SHOP', d: 'Shopify' },
+                { s: 'TSX:ENB', d: 'Enbridge' },
+                { s: 'TSX:CNR', d: 'Canadian National Railway' },
+                { s: 'TSX:CP', d: 'Canadian Pacific Kansas City' },
+            ],
+        },
     ],
     support_host: 'https://www.tradingview.com', // TradingView host
     backgroundColor: '#141414', // background color
@@ -124,6 +135,62 @@ export const TOP_STORIES_WIDGET_CONFIG = {
     market: 'stock',
     width: '100%',
     height: '600',
+};
+
+export const CANADIAN_MARKET_OVERVIEW_WIDGET_CONFIG = {
+    colorTheme: 'dark',
+    dateRange: '12M',
+    locale: 'en',
+    largeChartUrl: '',
+    isTransparent: true,
+    showFloatingTooltip: true,
+    plotLineColorGrowing: '#0FEDBE',
+    plotLineColorFalling: '#0FEDBE',
+    gridLineColor: 'rgba(240, 243, 250, 0)',
+    scaleFontColor: '#DBDBDB',
+    belowLineFillColorGrowing: 'rgba(41, 98, 255, 0.12)',
+    belowLineFillColorFalling: 'rgba(41, 98, 255, 0.12)',
+    belowLineFillColorGrowingBottom: 'rgba(41, 98, 255, 0)',
+    belowLineFillColorFallingBottom: 'rgba(41, 98, 255, 0)',
+    symbolActiveColor: 'rgba(15, 237, 190, 0.05)',
+    tabs: [
+        {
+            title: 'Banks',
+            symbols: [
+                { s: 'TSX:RY', d: 'Royal Bank of Canada' },
+                { s: 'TSX:TD', d: 'Toronto-Dominion Bank' },
+                { s: 'TSX:BNS', d: 'Bank of Nova Scotia' },
+                { s: 'TSX:BMO', d: 'Bank of Montreal' },
+                { s: 'TSX:CM', d: 'CIBC' },
+            ],
+        },
+        {
+            title: 'Energy',
+            symbols: [
+                { s: 'TSX:ENB', d: 'Enbridge' },
+                { s: 'TSX:CNQ', d: 'Canadian Natural Resources' },
+                { s: 'TSX:SU', d: 'Suncor Energy' },
+                { s: 'TSX:TRP', d: 'TC Energy' },
+                { s: 'TSX:BCE', d: 'BCE' },
+            ],
+        },
+        {
+            title: 'Canada ETFs',
+            symbols: [
+                { s: 'TSX:XIU', d: 'iShares S&P/TSX 60' },
+                { s: 'TSX:XIC', d: 'iShares Core S&P/TSX' },
+                { s: 'TSX:VFV', d: 'Vanguard S&P 500 CAD' },
+                { s: 'TSX:ZEB', d: 'BMO Equal Weight Banks' },
+                { s: 'TSX:XEG', d: 'iShares S&P/TSX Energy' },
+            ],
+        },
+    ],
+    support_host: 'https://www.tradingview.com',
+    backgroundColor: '#141414',
+    width: '100%',
+    height: 600,
+    showSymbolLogo: true,
+    showChart: true,
 };
 
 export const SYMBOL_TIMELINE_WIDGET_CONFIG = (symbol: string) => ({
@@ -178,6 +245,70 @@ export const MARKET_DATA_WIDGET_CONFIG = {
                 { name: 'NYSE:T', displayName: 'At&t Inc' },
                 { name: 'NYSE:WMT', displayName: 'Walmart' },
                 { name: 'NYSE:V', displayName: 'Visa' },
+            ],
+        },
+        {
+            name: 'Canada',
+            symbols: [
+                { name: 'TSX:RY', displayName: 'Royal Bank of Canada' },
+                { name: 'TSX:TD', displayName: 'Toronto-Dominion Bank' },
+                { name: 'TSX:BNS', displayName: 'Bank of Nova Scotia' },
+                { name: 'TSX:BMO', displayName: 'Bank of Montreal' },
+                { name: 'TSX:CM', displayName: 'CIBC' },
+                { name: 'TSX:SHOP', displayName: 'Shopify' },
+            ],
+        },
+        {
+            name: 'Canada ETFs',
+            symbols: [
+                { name: 'TSX:XIU', displayName: 'iShares S&P/TSX 60' },
+                { name: 'TSX:XIC', displayName: 'iShares Core S&P/TSX' },
+                { name: 'TSX:VFV', displayName: 'Vanguard S&P 500 CAD' },
+                { name: 'TSX:ZEB', displayName: 'BMO Equal Weight Banks' },
+                { name: 'TSX:XEG', displayName: 'iShares S&P/TSX Energy' },
+            ],
+        },
+    ],
+};
+
+export const CANADIAN_MARKET_WIDGET_CONFIG = {
+    title: 'Canada',
+    width: '100%',
+    height: 600,
+    locale: 'en',
+    showSymbolLogo: true,
+    colorTheme: 'dark',
+    isTransparent: false,
+    backgroundColor: '#0F0F0F',
+    symbolsGroups: [
+        {
+            name: 'Banks',
+            symbols: [
+                { name: 'TSX:RY', displayName: 'Royal Bank of Canada' },
+                { name: 'TSX:TD', displayName: 'Toronto-Dominion Bank' },
+                { name: 'TSX:BNS', displayName: 'Bank of Nova Scotia' },
+                { name: 'TSX:BMO', displayName: 'Bank of Montreal' },
+                { name: 'TSX:CM', displayName: 'CIBC' },
+            ],
+        },
+        {
+            name: 'Energy & Industrials',
+            symbols: [
+                { name: 'TSX:ENB', displayName: 'Enbridge' },
+                { name: 'TSX:CNQ', displayName: 'Canadian Natural Resources' },
+                { name: 'TSX:SU', displayName: 'Suncor Energy' },
+                { name: 'TSX:CNR', displayName: 'Canadian National Railway' },
+                { name: 'TSX:CP', displayName: 'Canadian Pacific Kansas City' },
+            ],
+        },
+        {
+            name: 'ETFs',
+            symbols: [
+                { name: 'TSX:XIU', displayName: 'iShares S&P/TSX 60' },
+                { name: 'TSX:XIC', displayName: 'iShares Core S&P/TSX' },
+                { name: 'TSX:VFV', displayName: 'Vanguard S&P 500 CAD' },
+                { name: 'TSX:ZEB', displayName: 'BMO Equal Weight Banks' },
+                { name: 'TSX:XEG', displayName: 'iShares S&P/TSX Energy' },
             ],
         },
     ],
@@ -287,6 +418,11 @@ export const POPULAR_STOCK_SYMBOLS = [
     'NFLX',
     'ORCL',
     'CRM',
+    'RY.TO',
+    'TD.TO',
+    'SHOP.TO',
+    'ENB.TO',
+    'CNR.TO',
 
     // Growing Tech Companies
     'ADBE',
@@ -299,6 +435,11 @@ export const POPULAR_STOCK_SYMBOLS = [
     'SQ',
     'SHOP',
     'ROKU',
+    'BNS.TO',
+    'BMO.TO',
+    'CM.TO',
+    'CNQ.TO',
+    'SU.TO',
 
     // Newer Tech Companies
     'SNOW',
@@ -311,6 +452,11 @@ export const POPULAR_STOCK_SYMBOLS = [
     'OKTA',
     'TWLO',
     'ZM',
+    'VFV.TO',
+    'XIU.TO',
+    'XIC.TO',
+    'ZEB.TO',
+    'XEG.TO',
 
     // Consumer & Delivery Apps
     'DOCU',

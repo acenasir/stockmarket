@@ -5,6 +5,17 @@ const STOCK_CATALOG: Stock[] = [
   { symbol: 'AMZN', name: 'Amazon.com, Inc.', exchange: 'NASDAQ', type: 'Equity' },
   { symbol: 'GOOGL', name: 'Alphabet Inc. Class A', exchange: 'NASDAQ', type: 'Equity' },
   { symbol: 'META', name: 'Meta Platforms, Inc.', exchange: 'NASDAQ', type: 'Equity' },
+
+  { symbol: 'RY.TO', name: 'Royal Bank of Canada', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'TD.TO', name: 'The Toronto-Dominion Bank', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'SHOP.TO', name: 'Shopify Inc.', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'ENB.TO', name: 'Enbridge Inc.', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'CNR.TO', name: 'Canadian National Railway Company', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'CP.TO', name: 'Canadian Pacific Kansas City Limited', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'BNS.TO', name: 'The Bank of Nova Scotia', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'BMO.TO', name: 'Bank of Montreal', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'VFV.TO', name: 'Vanguard S&P 500 Index ETF', exchange: 'TSX', type: 'ETF' },
+
   { symbol: 'TSLA', name: 'Tesla, Inc.', exchange: 'NASDAQ', type: 'Equity' },
   { symbol: 'AMD', name: 'Advanced Micro Devices, Inc.', exchange: 'NASDAQ', type: 'Equity' },
   { symbol: 'NFLX', name: 'Netflix, Inc.', exchange: 'NASDAQ', type: 'Equity' },
@@ -41,6 +52,16 @@ const STOCK_CATALOG: Stock[] = [
   { symbol: 'TSM', name: 'Taiwan Semiconductor Manufacturing Company Limited', exchange: 'NYSE', type: 'Equity' },
   { symbol: 'ASML', name: 'ASML Holding N.V.', exchange: 'NASDAQ', type: 'Equity' },
   { symbol: 'SONY', name: 'Sony Group Corporation', exchange: 'NYSE', type: 'Equity' },
+
+  { symbol: 'CM.TO', name: 'Canadian Imperial Bank of Commerce', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'CNQ.TO', name: 'Canadian Natural Resources Limited', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'SU.TO', name: 'Suncor Energy Inc.', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'TRP.TO', name: 'TC Energy Corporation', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'BCE.TO', name: 'BCE Inc.', exchange: 'TSX', type: 'Equity' },
+  { symbol: 'XIC.TO', name: 'iShares Core S&P/TSX Capped Composite Index ETF', exchange: 'TSX', type: 'ETF' },
+  { symbol: 'XIU.TO', name: 'iShares S&P/TSX 60 Index ETF', exchange: 'TSX', type: 'ETF' },
+  { symbol: 'ZEB.TO', name: 'BMO Equal Weight Banks Index ETF', exchange: 'TSX', type: 'ETF' },
+  { symbol: 'XEG.TO', name: 'iShares S&P/TSX Capped Energy Index ETF', exchange: 'TSX', type: 'ETF' },
 ];
 
 function toSearchResult(stock: Stock): StockWithWatchlistStatus {

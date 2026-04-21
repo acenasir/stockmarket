@@ -37,7 +37,8 @@ export default async function WatchlistPage() {
                         <h2 className="mt-3 text-xl font-semibold text-white">Your symbols stay on this device</h2>
                         <p className="mt-3 text-sm leading-7 text-gray-400">
                             This watchlist is saved in your browser storage. Use the same browser to keep your
-                            symbols available between visits.
+                            symbols available between visits, including TSX-listed names such as RY.TO, TD.TO,
+                            SHOP.TO, and Canadian ETFs like XIU.TO.
                         </p>
                     </div>
 

@@ -77,7 +77,7 @@ export default async function StockDetails({ params }: StockDetailsPageProps) {
                         <h2 className="mt-3 text-xl font-semibold text-white">Save this symbol locally</h2>
                         <p className="mt-3 text-sm leading-7 text-gray-400">
                             Add {normalizedSymbol} to your guest watchlist and keep it available in this browser
-                            without creating an account.
+                            without creating an account. TSX and TSXV listings are supported alongside U.S. stocks.
                         </p>
                     </div>
 
